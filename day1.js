@@ -9,9 +9,7 @@ for (const value of data.split("\n")) {
   lookup[value]++;
 }
 
-const entries = Object.entries(lookup);
-
-const topValues = entries
+const topValues = Object.entries(lookup);
   .sort((a, b) => {
     return b[1] - a[1];
   })
@@ -24,7 +22,7 @@ const result = topValues.reduce((result, val) => {
 
 console.log("part 1", result);
 
-const bottomValues = entries
+const bottomValues = Object.entries(lookup)
   .sort((a, b) => {
     return a[1] - b[1];
   })
