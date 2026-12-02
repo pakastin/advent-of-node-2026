@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-const data = await readFile("./day1.txt", "utf8");
+const data = await readFile("./data.txt", "utf8");
 
 const lookup = {};
 
