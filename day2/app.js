@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 
-const indexes = "roygbv".split("").reduce((result, char, i) => {
+const chars = "roygbv";
+const indexes = chars.split("").reduce((result, char, i) => {
   result[char] = i;
   return result;
 }, {});
@@ -21,4 +22,31 @@ for (let i = 0; i < data.length; i++) {
   traverse = targetIndex;
 }
 
-console.log(distance);
+console.log("part 1", distance);
+
+const availableCharIndex = {};
+
+for (let i = 0; i < data.length; i++) {
+  const char = data[i];
+  availableCharIndex[char] || (availableCharIndex[char] = 0);
+  availableCharIndex[char]++;
+}
+
+distance = 0;
+traverse = 0;
+
+for (let i = 0; i < data.length; i++) {
+  for (let j = 0; j < 6; j++) {
+    const checkIndex = (traverse - j + 6) % 6;
+    const checkChar = chars[checkIndex];
+    const available = availableCharIndex[checkChar];
+    if (available) {
+      availableCharIndex[checkChar]--;
+      distance += 6 - j;
+      traverse = checkIndex;
+      break;
+    }
+  }
+}
+
+console.log("part 2", distance);
