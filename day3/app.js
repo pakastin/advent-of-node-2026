@@ -46,4 +46,4 @@ for (let i = 0; i < trees.length - 1; i++) {
   }
 }
 
-console.log(results.length / 2);
+console.log("part 1", results.length / 2);
