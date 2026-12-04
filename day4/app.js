@@ -28,15 +28,14 @@ function checkLine(word, len) {
 
   for (let i = 0; i < word.length; i++) {
     const remainder = i % len;
-    groups[remainder] || (groups[remainder] = []);
     if (word[i] !== "?") {
-      groups[remainder].push(word[i]);
-    }
-  }
-  for (const group of groups) {
-    for (let i = 1; i < group.length; i++) {
-      if (group[i] !== group[0]) {
-        return false;
+      const checkChar = groups[remainder];
+      if (checkChar) {
+        if (checkChar !== word[i]) {
+          return false;
+        }
+      } else {
+        groups[remainder] = word[i];
       }
     }
   }
