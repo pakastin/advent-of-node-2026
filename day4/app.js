@@ -27,10 +27,10 @@ function checkLine(word, len) {
   const groups = [];
 
   for (let i = 0; i < word.length; i++) {
-    const modulo = i % len;
-    groups[modulo] || (groups[modulo] = []);
+    const remainder = i % len;
+    groups[remainder] || (groups[remainder] = []);
     if (word[i] !== "?") {
-      groups[modulo].push(word[i]);
+      groups[remainder].push(word[i]);
     }
   }
   for (const group of groups) {
